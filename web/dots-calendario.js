@@ -4,7 +4,7 @@ var L={"WRPF":{"vb":"0 0 567 567","d":"M265.0,561.9C261.4,561.4 252.9,560.3 246.
 var ORDER=["WRPF","FALPO","APL","PLU","AAP","FEPOA"];
 function ratio(k){var v=L[k].vb.split(" ");return (+v[2])/(+v[3]);}
 function icon(k,h,maxw){var w=Math.min(maxw,h*ratio(k));var hh=w/ratio(k);return '<svg class="dpf-svg" width="'+Math.round(w)+'" height="'+Math.round(hh)+'" role="img" aria-label="'+k+'"><use href="#dpf-'+k+'"/></svg>';}
-function fedOf(ev){var s=ev.querySelector(".dp-ev-s");if(!s)return null;var p=s.textContent.split("\u00b7");var f=p[p.length-1].trim().toUpperCase();return L[f]?f:null;}
+function fedOf(ev){var s=ev.querySelector(".dp-ev-s");if(!s)return null;var p=s.textContent.split("\u00b7");var t=p[p.length-1].split("/");for(var i=0;i<t.length;i++){var f=t[i].trim().toUpperCase();if(L[f])return f;}return null;}
 function run(){
  var evs=[].slice.call(document.querySelectorAll(".dp-ev"));
  if(!evs.length||document.getElementById("dpf-defs"))return !!evs.length;
